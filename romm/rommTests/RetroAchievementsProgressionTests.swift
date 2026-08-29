@@ -17,5 +17,6 @@ struct RetroAchievementsProgressionTests {
 
         #expect(progression.earnedAchievement(id: "42") == achievement)
         #expect(progression.earnedAchievement(id: "99") == nil)
+        #expect(achievement.earnedDate != nil)
     }
 }
