@@ -55,6 +55,10 @@ struct EarnedRetroAchievement: Equatable {
     let id: String
     let earnedAt: String
     let earnedHardcoreAt: String?
+
+    var earnedDate: Date? {
+        ISO8601DateFormatter().date(from: earnedAt)
+    }
 }
 
 enum UserRole: String, CaseIterable {
