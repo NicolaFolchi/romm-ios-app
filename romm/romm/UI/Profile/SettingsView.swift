@@ -61,8 +61,8 @@ struct SettingsView: View {
                 }
             }
 
-            if let retroAchievementsUsername = appData.currentUser?.retroAchievementsUsername {
-                Section("RetroAchievements") {
+            Section("RetroAchievements") {
+                if let retroAchievementsUsername = appData.currentUser?.retroAchievementsUsername {
                     HStack {
                         Image(systemName: "trophy.fill")
                             .foregroundStyle(.orange)
@@ -73,6 +73,10 @@ struct SettingsView: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
+                }
+
+                NavigationLink(destination: RetroAchievementsCredentialsView()) {
+                    Label("Live achievement credentials", systemImage: "key.fill")
                 }
             }
             
