@@ -36,6 +36,11 @@ struct User: Identifiable, Equatable {
         self.retroAchievementsUsername = retroAchievementsUsername
         self.retroAchievementsProgression = retroAchievementsProgression
     }
+
+    func retroAchievementsProgression(for gameId: Int?) -> RetroAchievementsProgression? {
+        guard let gameId else { return nil }
+        return retroAchievementsProgression.first { $0.gameId == gameId }
+    }
 }
 
 /// A user's server-supplied RetroAchievements progress for one game.
